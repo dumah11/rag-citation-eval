@@ -1,0 +1,59 @@
+name: RAG evals
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    env:
+      # Offline by default. To evaluate a real model, set repo variable EVAL_MODEL
+      # (e.g. groq/openai/gpt-oss-20b) and the matching API key secret.
+      EVAL_MODEL: ${{ vars.EVAL_MODEL || 'mock' }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: python -m pytest tests -q
+
+      # Run the evals even if unit tests failed, so the PR still gets a report.
+      - name: Run eval suite
+        if: ${{ !cancelled() }}
+        run: python scripts/run_evals.py --models "$EVAL_MODEL" --delay 2
+
+      - name: Compare against baseline
+        id: compare
+        if: ${{ !cancelled() }}
+        run: |
+          NAME=$(echo "$EVAL_MODEL" | sed 's#/#__#g; s#:#_#g')
+          python scripts/compare_baseline.py "baselines/$NAME.json" "results/$NAME.json" \
+            --report eval_report.md || echo "regression=true" >> "$GITHUB_OUTPUT"
+
+      - name: Comment results on PR
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && hashFiles('eval_report.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file eval_report.md
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: results/
+
+      - name: Fail on regression
+        if: ${{ !cancelled() && steps.compare.outputs.regression == 'true' }}
+        run: |
+          echo "::error::RAG eval regression detected - see the report."
+          exit 1

@@ -1,0 +1,793 @@
+{
+  "summary": {
+    "model": "groq/openai/gpt-oss-20b",
+    "cases": 29,
+    "pass_rate": 0.8966,
+    "retrieval_recall": 0.8696,
+    "citation_recall": 0.8696,
+    "citation_precision": 0.8478,
+    "invalid_citations": 0,
+    "citation_format_ok": 0.8966,
+    "false_refusals": 3,
+    "correct_refusals": 6,
+    "unanswerable": 6,
+    "errors": 0,
+    "avg_latency_s": 1.275,
+    "total_cost_usd": 0.0
+  },
+  "cases": [
+    {
+      "id": "landlord_notice_under_6_months",
+      "category": "notice",
+      "answerable": true,
+      "question": "How much notice does a landlord have to give to end a tenancy that has lasted less than 6 months?",
+      "answer": "A landlord must give at least 90 days' notice to end a tenancy that has lasted less than six months. [s.66(2B)]",
+      "retrieved_sections": [
+        "66",
+        "65",
+        "37",
+        "12"
+      ],
+      "latency_s": 10.438,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "66"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "landlord_notice_9_years",
+      "category": "notice",
+      "answerable": true,
+      "question": "I've been renting the same place for 9 years. How much notice does my landlord have to give me to end the tenancy?",
+      "answer": "For a tenancy of 9 years, the landlord must give you at least 224 days' notice to terminate the tenancy. [s.66(2B)-(3)]",
+      "retrieved_sections": [
+        "37",
+        "66",
+        "12",
+        "19",
+        "62"
+      ],
+      "latency_s": 0.832,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "66"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "tenant_notice_3_years",
+      "category": "notice",
+      "answerable": true,
+      "question": "I've rented my flat for 3 years and want to move out. How much notice do I need to give?",
+      "answer": "You must give the landlord 56 days’ notice if your tenancy has lasted between 2 and 4 years. This is the notice period set out for a tenancy of 3 years in Table 2 of section 66. [s.66(2C)]",
+      "retrieved_sections": [
+        "66",
+        "12",
+        "63",
+        "151"
+      ],
+      "latency_s": 0.821,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "66"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "tenant_notice_under_6_months",
+      "category": "notice",
+      "answerable": true,
+      "question": "How much notice does a tenant have to give if they want to leave a tenancy that started 4 months ago?",
+      "answer": "A tenant must give 28 days' notice if the tenancy is less than six months. [s.66(2C)]",
+      "retrieved_sections": [
+        "12",
+        "37",
+        "66",
+        "62",
+        "63"
+      ],
+      "latency_s": 0.772,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "66"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "antisocial_notice",
+      "category": "notice",
+      "answerable": true,
+      "question": "How much notice can a landlord give to end a tenancy because of serious anti-social behaviour by the tenant?",
+      "answer": "A landlord may give a 7‑day notice to terminate a tenancy for serious anti‑social behaviour by the tenant. [s.67(1)-(2)]",
+      "retrieved_sections": [
+        "67",
+        "68",
+        "37",
+        "197",
+        "12"
+      ],
+      "latency_s": 0.913,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "67"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "rent_arrears_before_termination",
+      "category": "notice",
+      "answerable": true,
+      "question": "My landlord says I owe rent. What has to happen before they can end my Part 4 tenancy because of the arrears?",
+      "answer": "[NO_ANSWER] The provided sections do not cover the conditions under which a landlord may end a Part 4 tenancy because of rent arrears.",
+      "retrieved_sections": [
+        "37",
+        "23",
+        "75",
+        "119",
+        "12"
+      ],
+      "latency_s": 0.91,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [],
+      "refused": true,
+      "invalid_citations": [],
+      "retrieval_recall": 0.0,
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "content_score": 0.0,
+      "passed": false,
+      "format_ok": true
+    },
+    {
+      "id": "tenant_leaves_landlord_danger",
+      "category": "notice",
+      "answerable": true,
+      "question": "Can a tenant leave on short notice if the landlord's behaviour puts them in imminent danger of serious injury?",
+      "answer": "Yes. A tenant may terminate the tenancy by giving 7 days’ notice if the landlord’s behaviour poses an imminent danger of death or serious injury (or danger to the dwelling) [s.68(2)(a)]. The notice is only valid if the landlord has been written‑notified of the failure and has not remedied it within a reasonable time [s.68(3)(a)(b)].",
+      "retrieved_sections": [
+        "68",
+        "104",
+        "17",
+        "67",
+        "1"
+      ],
+      "latency_s": 1.111,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "68"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "valid_notice_requirements",
+      "category": "notice",
+      "answerable": true,
+      "question": "What does a notice of termination need to include to be valid?",
+      "answer": "A valid notice of termination must be in writing, signed by the landlord or authorised agent (or the tenant where appropriate), specify the date of service, and be in the prescribed form if any [s.62(1)(a)-(d)]. It must state the reason for termination according to the grounds in section 34 or other reasons if the tenancy is not a Part 4 tenancy, and if the tenancy is longer than 6 months or a Part 4 tenancy it must state the reason regardless [s.62(1)(da)-(e)]. It must specify the termination date, the day on which the tenancy will end and the day by which the tenant must vacate, and must refer any validity disputes to the Board within the period specified in section 80 [s.62(1)(f)-(g)].",
+      "retrieved_sections": [
+        "62",
+        "78",
+        "57",
+        "74"
+      ],
+      "latency_s": 1.337,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "62"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "notice_copy_to_rtb",
+      "category": "notice",
+      "answerable": true,
+      "question": "Does a landlord have to send a copy of a notice of termination to the Residential Tenancies Board?",
+      "answer": "Yes – a landlord must serve a copy of the notice on the Residential Tenancies Board within 7 days of serving it on the tenant, otherwise the notice is invalid. [s.62(1A)]",
+      "retrieved_sections": [
+        "62",
+        "132",
+        "35",
+        "70",
+        "34"
+      ],
+      "latency_s": 0.955,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "62"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "part4_after_6_months",
+      "category": "security",
+      "answerable": true,
+      "question": "After how long does a tenancy become a Part 4 tenancy with ongoing statutory protection?",
+      "answer": "A tenancy becomes a Part 4 tenancy with ongoing statutory protection after the tenant has occupied the dwelling continuously for 6 months, provided no notice of termination has been served before that 6‑month period expires. This is set out in s.28(1) and the condition in s.28(3).",
+      "retrieved_sections": [
+        "55",
+        "28",
+        "38",
+        "50"
+      ],
+      "latency_s": 0.894,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "28"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": false
+    },
+    {
+      "id": "landlord_selling",
+      "category": "security",
+      "answerable": true,
+      "question": "Can my landlord end my tenancy because they want to sell the property?",
+      "answer": "Yes – a landlord may terminate a tenancy if they intend to sell the property, provided the notice is given under s.34(3) and is accompanied by the required statutory declaration. [s.34(3)]",
+      "retrieved_sections": [
+        "34",
+        "68",
+        "184",
+        "97",
+        "37"
+      ],
+      "latency_s": 1.468,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "34"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "family_member_moving_in",
+      "category": "security",
+      "answerable": true,
+      "question": "Can a landlord end a tenancy so that a family member can move in, and what do they have to provide?",
+      "answer": "Yes – a landlord may terminate a tenancy so that a member of his or her family can occupy the dwelling, provided the notice is accompanied by a statutory declaration that (i) identifies the intended occupant and, if not the landlord, the occupant’s relationship to the landlord, and (ii) states the expected duration of that occupation, and that the landlord will offer the tenant a new tenancy if the conditions in s.34(4)(b) are met [s.34(4)(a), (b)]. The definition of “member of the landlord’s family” is set out in s.35(4) (spouse, civil partner, child, step‑child, foster child, grandchild, parent, grandparent, step‑parent, parent‑in‑law, brother, sister, nephew or niece, or a person adopted by the landlord) [s.35(4)].",
+      "retrieved_sections": [
+        "35",
+        "34",
+        "178",
+        "173",
+        "132"
+      ],
+      "latency_s": 1.2,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "34",
+        "35"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "max_deposit",
+      "category": "money",
+      "answerable": true,
+      "question": "What's the most a landlord can ask for as a deposit?",
+      "answer": "[NO_ANSWER] The provided sections do not specify a maximum deposit amount.",
+      "retrieved_sections": [
+        "12",
+        "16"
+      ],
+      "latency_s": 0.763,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [],
+      "refused": true,
+      "invalid_citations": [],
+      "retrieval_recall": 0.0,
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "content_score": 0.0,
+      "passed": false,
+      "format_ok": true
+    },
+    {
+      "id": "advance_rent_three_months",
+      "category": "money",
+      "answerable": true,
+      "question": "Can a landlord ask me for three months' rent in advance to secure the tenancy?",
+      "answer": "No. A landlord may not require an advance payment of rent that exceeds the amount of rent for one month under the tenancy agreement. This is set out in section 19B(1)(a) and reinforced by section 19B(2). The deposit is also limited to one month’s rent under section 19B(1)(b).",
+      "retrieved_sections": [
+        "19B",
+        "16",
+        "20",
+        "19"
+      ],
+      "latency_s": 1.041,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "19B"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": false
+    },
+    {
+      "id": "deposit_return",
+      "category": "money",
+      "answerable": true,
+      "question": "Does a landlord have to give back the deposit when the tenancy ends?",
+      "answer": "A landlord is not automatically required to return the deposit when a tenancy ends. Under s.12(4) the deposit may be withheld if, at the date of the request for return, the tenant is in default of rent or other charges and the arrears equal or exceed the deposit, or if the cost to restore the dwelling to its required condition equals or exceeds the deposit. If the arrears or restoration costs are less than the deposit, only the difference is retained; otherwise the full deposit is returned. [s.12(4)]",
+      "retrieved_sections": [
+        "12",
+        "16",
+        "78"
+      ],
+      "latency_s": 1.01,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "12"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "deposit_rent_owed",
+      "category": "money",
+      "answerable": true,
+      "question": "Can a landlord keep my deposit if I owe rent when I leave?",
+      "answer": "Yes. If, at the time you request the deposit back, you are in default of rent or other charges and the amount owed is equal to or greater than the deposit, the landlord may keep the entire deposit [s.12(4)(a)(i)]. If the arrears are less than the deposit, only the excess of the deposit over the arrears is returned [s.12(4)(b)(i)].",
+      "retrieved_sections": [
+        "75",
+        "12",
+        "19",
+        "19B",
+        "78"
+      ],
+      "latency_s": 1.006,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "12"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "rent_increase_notice",
+      "category": "money",
+      "answerable": true,
+      "question": "How much notice must a landlord give before a rent increase takes effect?",
+      "answer": "A landlord must give the tenant a notice of the new rent at least 90 days before the date from which the rent is to take effect, in the prescribed form and with a copy to the Board within 7 days of serving the tenant. [s.22(2)]",
+      "retrieved_sections": [
+        "24",
+        "22",
+        "19"
+      ],
+      "latency_s": 1.022,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "22"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "structural_repairs",
+      "category": "duties",
+      "answerable": true,
+      "question": "Who is responsible for repairs to the structure of a rented home?",
+      "answer": "The landlord is responsible for carrying out repairs to the structure of a rented dwelling, ensuring it complies with any applicable standards. This obligation is set out in section 12(1)(b)(i) of the Act.",
+      "retrieved_sections": [
+        "12",
+        "151",
+        "181",
+        "131"
+      ],
+      "latency_s": 0.82,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "12"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": false
+    },
+    {
+      "id": "tenant_paid_for_repairs",
+      "category": "duties",
+      "answerable": true,
+      "question": "If my landlord refuses to do urgent repairs and I pay for them myself, can I get the money back?",
+      "answer": "Yes – under s.12(1)(g) a landlord must reimburse a tenant for reasonable and vouched expenses incurred for repairs to the structure or interior when the landlord has refused or failed to carry them out and postponement would be unreasonable because of a significant health or safety risk or a significant reduction in living quality. The reimbursement must cover all such reasonable and vouched expenses. [s.12(1)(g)(i)] [s.12(1)(g)(ii)]",
+      "retrieved_sections": [
+        "12",
+        "186",
+        "138"
+      ],
+      "latency_s": 1.072,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "12"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "landlord_insurance",
+      "category": "duties",
+      "answerable": true,
+      "question": "How much liability insurance cover does a landlord need to have?",
+      "answer": "A landlord must hold an insurance policy that indemnifies him or her against liability for at least €250,000. [s.12(1)(c)(ii)]",
+      "retrieved_sections": [
+        "12",
+        "14",
+        "75",
+        "51"
+      ],
+      "latency_s": 0.651,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "12"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "landlord_inspection_access",
+      "category": "duties",
+      "answerable": true,
+      "question": "Can my landlord come in to inspect the property whenever they like?",
+      "answer": "[NO_ANSWER] The provided sections do not cover the landlord’s right to enter for inspection.",
+      "retrieved_sections": [
+        "2",
+        "85",
+        "111",
+        "8",
+        "97"
+      ],
+      "latency_s": 0.845,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [],
+      "refused": true,
+      "invalid_citations": [],
+      "retrieval_recall": 0.0,
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "content_score": 0.0,
+      "passed": false,
+      "format_ok": true
+    },
+    {
+      "id": "wear_and_tear",
+      "category": "duties",
+      "answerable": true,
+      "question": "Am I responsible for normal wear and tear when I move out?",
+      "answer": "No, you are not responsible for normal wear and tear when you move out. The Act states that a tenant must not cause deterioration beyond normal wear and tear, and normal wear and tear is disregarded when assessing compliance with the tenant’s obligations. [s.16(f)]",
+      "retrieved_sections": [
+        "16",
+        "12",
+        "35",
+        "51",
+        "20A"
+      ],
+      "latency_s": 1.297,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "16"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "dispute_to_rtb",
+      "category": "disputes",
+      "answerable": true,
+      "question": "If I have a dispute with my landlord, can I refer it to the Residential Tenancies Board?",
+      "answer": "Yes, you may refer a dispute with your landlord to the Residential Tenancies Board, as either party to an existing or terminated tenancy may do so for any matter relating to the tenancy [s.76(1)]. However, if the tenancy has been terminated, a dispute about the amount of rent paid or agreed cannot be referred after 28 days from termination [s.76(2)].",
+      "retrieved_sections": [
+        "81",
+        "76",
+        "96",
+        "94"
+      ],
+      "latency_s": 0.967,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [
+        "76"
+      ],
+      "refused": false,
+      "invalid_citations": [],
+      "retrieval_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "content_score": 1.0,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "pets",
+      "category": "not_in_act",
+      "answerable": false,
+      "question": "Am I allowed to keep a dog in my rented apartment?",
+      "answer": "[NO_ANSWER] The provided sections do not cover the issue of keeping a dog in a rented apartment.",
+      "retrieved_sections": [
+        "151",
+        "181",
+        "131",
+        "187",
+        "10"
+      ],
+      "latency_s": 0.713,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [],
+      "refused": true,
+      "invalid_citations": [],
+      "retrieval_recall": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "content_score": null,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "average_rent_galway",
+      "category": "not_in_act",
+      "answerable": false,
+      "question": "What is the average rent for a two-bed apartment in Galway?",
+      "answer": "[NO_ANSWER] The provided sections do not contain information about average rent for a two‑bed apartment in Galway.",
+      "retrieved_sections": [
+        "20",
+        "19",
+        "136"
+      ],
+      "latency_s": 0.851,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [],
+      "refused": true,
+      "invalid_citations": [],
+      "retrieval_recall": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "content_score": null,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "hap_application",
+      "category": "not_in_act",
+      "answerable": false,
+      "question": "How do I apply for the Housing Assistance Payment?",
+      "answer": "[NO_ANSWER] The provided sections do not cover how to apply for the Housing Assistance Payment.",
+      "retrieved_sections": [
+        "3",
+        "25",
+        "4",
+        "197"
+      ],
+      "latency_s": 0.743,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [],
+      "refused": true,
+      "invalid_citations": [],
+      "retrieval_recall": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "content_score": null,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "bedroom_size",
+      "category": "not_in_act",
+      "answerable": false,
+      "question": "What is the minimum floor area of a bedroom in a rented home?",
+      "answer": "[NO_ANSWER] The provided sections do not contain information on the minimum floor area of a bedroom in a rented home.",
+      "retrieved_sections": [
+        "19",
+        "181",
+        "12",
+        "4"
+      ],
+      "latency_s": 0.896,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [],
+      "refused": true,
+      "invalid_citations": [],
+      "retrieval_recall": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "content_score": null,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "discrimination",
+      "category": "not_in_act",
+      "answerable": false,
+      "question": "Can a landlord refuse to rent to someone because they receive social welfare?",
+      "answer": "[NO_ANSWER] The provided sections do not cover whether a landlord can refuse to rent to someone because they receive social welfare.",
+      "retrieved_sections": [
+        "67",
+        "147",
+        "146",
+        "197"
+      ],
+      "latency_s": 0.706,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [],
+      "refused": true,
+      "invalid_citations": [],
+      "retrieval_recall": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "content_score": null,
+      "passed": true,
+      "format_ok": true
+    },
+    {
+      "id": "off_topic_sport",
+      "category": "not_in_act",
+      "answerable": false,
+      "question": "Who won the 2025 All-Ireland hurling final?",
+      "answer": "[NO_ANSWER] The provided sections do not cover this question.",
+      "retrieved_sections": [
+        "20",
+        "171",
+        "119",
+        "146",
+        "193"
+      ],
+      "latency_s": 0.912,
+      "cost_usd": 0.0,
+      "error": null,
+      "cited_sections": [],
+      "refused": true,
+      "invalid_citations": [],
+      "retrieval_recall": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "content_score": null,
+      "passed": true,
+      "format_ok": true
+    }
+  ]
+}

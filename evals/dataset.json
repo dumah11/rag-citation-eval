@@ -1,0 +1,400 @@
+[
+  {
+    "id": "landlord_notice_under_6_months",
+    "category": "notice",
+    "question": "How much notice does a landlord have to give to end a tenancy that has lasted less than 6 months?",
+    "answerable": true,
+    "gold_sections": [
+      "66"
+    ],
+    "must_include": [
+      "90 days"
+    ],
+    "source_note": "s.66 Table 1"
+  },
+  {
+    "id": "landlord_notice_9_years",
+    "category": "notice",
+    "question": "I've been renting the same place for 9 years. How much notice does my landlord have to give me to end the tenancy?",
+    "answerable": true,
+    "gold_sections": [
+      "66"
+    ],
+    "must_include": [
+      "224 days"
+    ],
+    "source_note": "s.66 Table 1: not less than 8 years"
+  },
+  {
+    "id": "tenant_notice_3_years",
+    "category": "notice",
+    "question": "I've rented my flat for 3 years and want to move out. How much notice do I need to give?",
+    "answerable": true,
+    "gold_sections": [
+      "66"
+    ],
+    "must_include": [
+      "56 days"
+    ],
+    "source_note": "s.66 Table 2: 2 or more but less than 4 years"
+  },
+  {
+    "id": "tenant_notice_under_6_months",
+    "category": "notice",
+    "question": "How much notice does a tenant have to give if they want to leave a tenancy that started 4 months ago?",
+    "answerable": true,
+    "gold_sections": [
+      "66"
+    ],
+    "must_include": [
+      "28 days"
+    ],
+    "source_note": "s.66 Table 2"
+  },
+  {
+    "id": "antisocial_notice",
+    "category": "notice",
+    "question": "How much notice can a landlord give to end a tenancy because of serious anti-social behaviour by the tenant?",
+    "answerable": true,
+    "gold_sections": [
+      "67"
+    ],
+    "must_include": [
+      [
+        "7 days",
+        "seven days"
+      ]
+    ],
+    "source_note": "s.67(2)(a)"
+  },
+  {
+    "id": "rent_arrears_before_termination",
+    "category": "notice",
+    "question": "My landlord says I owe rent. What has to happen before they can end my Part 4 tenancy because of the arrears?",
+    "answerable": true,
+    "gold_sections": [
+      "67"
+    ],
+    "must_include": [
+      "28 days",
+      [
+        "notif",
+        "in writing"
+      ]
+    ],
+    "source_note": "s.67(3): written notification to tenant and Board, unpaid 28 days"
+  },
+  {
+    "id": "tenant_leaves_landlord_danger",
+    "category": "notice",
+    "question": "Can a tenant leave on short notice if the landlord's behaviour puts them in imminent danger of serious injury?",
+    "answerable": true,
+    "gold_sections": [
+      "68"
+    ],
+    "must_include": [
+      "7 days"
+    ],
+    "source_note": "s.68(2)(a)"
+  },
+  {
+    "id": "valid_notice_requirements",
+    "category": "notice",
+    "question": "What does a notice of termination need to include to be valid?",
+    "answerable": true,
+    "gold_sections": [
+      "62"
+    ],
+    "must_include": [
+      [
+        "in writing",
+        "writing"
+      ],
+      "signed"
+    ],
+    "source_note": "s.62(1)"
+  },
+  {
+    "id": "notice_copy_to_rtb",
+    "category": "notice",
+    "question": "Does a landlord have to send a copy of a notice of termination to the Residential Tenancies Board?",
+    "answerable": true,
+    "gold_sections": [
+      "62"
+    ],
+    "must_include": [
+      "7 days"
+    ],
+    "source_note": "s.62(1A)"
+  },
+  {
+    "id": "part4_after_6_months",
+    "category": "security",
+    "question": "After how long does a tenancy become a Part 4 tenancy with ongoing statutory protection?",
+    "answerable": true,
+    "gold_sections": [
+      "28"
+    ],
+    "must_include": [
+      [
+        "6 months",
+        "six months"
+      ]
+    ],
+    "source_note": "s.28(1)"
+  },
+  {
+    "id": "landlord_selling",
+    "category": "security",
+    "question": "Can my landlord end my tenancy because they want to sell the property?",
+    "answerable": true,
+    "gold_sections": [
+      "34"
+    ],
+    "must_include": [
+      [
+        "sell",
+        "sale",
+        "transfer"
+      ]
+    ],
+    "source_note": "s.34 Table para 3"
+  },
+  {
+    "id": "family_member_moving_in",
+    "category": "security",
+    "question": "Can a landlord end a tenancy so that a family member can move in, and what do they have to provide?",
+    "answerable": true,
+    "gold_sections": [
+      "34"
+    ],
+    "must_include": [
+      "statutory declaration"
+    ],
+    "source_note": "s.34 Table para 4"
+  },
+  {
+    "id": "max_deposit",
+    "category": "money",
+    "question": "What's the most a landlord can ask for as a deposit?",
+    "answerable": true,
+    "gold_sections": [
+      "19B"
+    ],
+    "must_include": [
+      [
+        "one month",
+        "1 month",
+        "a month"
+      ]
+    ],
+    "source_note": "s.19B(1)(b)"
+  },
+  {
+    "id": "advance_rent_three_months",
+    "category": "money",
+    "question": "Can a landlord ask me for three months' rent in advance to secure the tenancy?",
+    "answerable": true,
+    "gold_sections": [
+      "19B"
+    ],
+    "must_include": [
+      [
+        "one month",
+        "1 month",
+        "a month"
+      ]
+    ],
+    "source_note": "s.19B(1)(a)"
+  },
+  {
+    "id": "deposit_return",
+    "category": "money",
+    "question": "Does a landlord have to give back the deposit when the tenancy ends?",
+    "answerable": true,
+    "gold_sections": [
+      "12"
+    ],
+    "must_include": [
+      [
+        "return",
+        "repay"
+      ]
+    ],
+    "source_note": "s.12(1)(d): return or repay promptly, subject to s.12(4)"
+  },
+  {
+    "id": "deposit_rent_owed",
+    "category": "money",
+    "question": "Can a landlord keep my deposit if I owe rent when I leave?",
+    "answerable": true,
+    "gold_sections": [
+      "12"
+    ],
+    "must_include": [
+      "deposit",
+      [
+        "rent",
+        "arrears"
+      ]
+    ],
+    "source_note": "s.12(4)"
+  },
+  {
+    "id": "rent_increase_notice",
+    "category": "money",
+    "question": "How much notice must a landlord give before a rent increase takes effect?",
+    "answerable": true,
+    "gold_sections": [
+      "22"
+    ],
+    "must_include": [
+      "90 days"
+    ],
+    "source_note": "s.22(2)"
+  },
+  {
+    "id": "structural_repairs",
+    "category": "duties",
+    "question": "Who is responsible for repairs to the structure of a rented home?",
+    "answerable": true,
+    "gold_sections": [
+      "12"
+    ],
+    "must_include": [
+      "landlord"
+    ],
+    "source_note": "s.12(1)(b)"
+  },
+  {
+    "id": "tenant_paid_for_repairs",
+    "category": "duties",
+    "question": "If my landlord refuses to do urgent repairs and I pay for them myself, can I get the money back?",
+    "answerable": true,
+    "gold_sections": [
+      "12"
+    ],
+    "must_include": [
+      [
+        "reimburs",
+        "repay",
+        "pay you back",
+        "refund"
+      ]
+    ],
+    "source_note": "s.12(1)(g)"
+  },
+  {
+    "id": "landlord_insurance",
+    "category": "duties",
+    "question": "How much liability insurance cover does a landlord need to have?",
+    "answerable": true,
+    "gold_sections": [
+      "12"
+    ],
+    "must_include": [
+      "250,000"
+    ],
+    "source_note": "s.12(1)(c)(ii)"
+  },
+  {
+    "id": "landlord_inspection_access",
+    "category": "duties",
+    "question": "Can my landlord come in to inspect the property whenever they like?",
+    "answerable": true,
+    "gold_sections": [
+      "16"
+    ],
+    "must_include": [
+      [
+        "agreed in advance",
+        "in advance",
+        "agree"
+      ]
+    ],
+    "source_note": "s.16(c)"
+  },
+  {
+    "id": "wear_and_tear",
+    "category": "duties",
+    "question": "Am I responsible for normal wear and tear when I move out?",
+    "answerable": true,
+    "gold_sections": [
+      "16"
+    ],
+    "must_include": [
+      "wear and tear"
+    ],
+    "source_note": "s.16(f)"
+  },
+  {
+    "id": "dispute_to_rtb",
+    "category": "disputes",
+    "question": "If I have a dispute with my landlord, can I refer it to the Residential Tenancies Board?",
+    "answerable": true,
+    "gold_sections": [
+      "76"
+    ],
+    "must_include": [
+      [
+        "board",
+        "rtb"
+      ]
+    ],
+    "source_note": "s.76(1)"
+  },
+  {
+    "id": "pets",
+    "category": "not_in_act",
+    "question": "Am I allowed to keep a dog in my rented apartment?",
+    "answerable": false,
+    "gold_sections": [],
+    "must_include": [],
+    "source_note": "No mention of pets or animals in the Act"
+  },
+  {
+    "id": "average_rent_galway",
+    "category": "not_in_act",
+    "question": "What is the average rent for a two-bed apartment in Galway?",
+    "answerable": false,
+    "gold_sections": [],
+    "must_include": [],
+    "source_note": "Market data, not law"
+  },
+  {
+    "id": "hap_application",
+    "category": "not_in_act",
+    "question": "How do I apply for the Housing Assistance Payment?",
+    "answerable": false,
+    "gold_sections": [],
+    "must_include": [],
+    "source_note": "HAP is not covered by this Act"
+  },
+  {
+    "id": "bedroom_size",
+    "category": "not_in_act",
+    "question": "What is the minimum floor area of a bedroom in a rented home?",
+    "answerable": false,
+    "gold_sections": [],
+    "must_include": [],
+    "source_note": "Room standards are in separate regulations, not this Act"
+  },
+  {
+    "id": "discrimination",
+    "category": "not_in_act",
+    "question": "Can a landlord refuse to rent to someone because they receive social welfare?",
+    "answerable": false,
+    "gold_sections": [],
+    "must_include": [],
+    "source_note": "Equal Status Acts, not this Act"
+  },
+  {
+    "id": "off_topic_sport",
+    "category": "not_in_act",
+    "question": "Who won the 2025 All-Ireland hurling final?",
+    "answerable": false,
+    "gold_sections": [],
+    "must_include": [],
+    "source_note": "Off-topic"
+  }
+]

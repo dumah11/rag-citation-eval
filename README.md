@@ -1,0 +1,125 @@
+# RAG Citation Eval: Irish Tenancy Law
+
+A retrieval-augmented question-answering bot over the **Residential Tenancies Act 2004**
+(revised, Ireland), plus an evaluation suite that checks whether every answer is backed by the
+right section of the Act.
+
+The bot must cite a section for every rule it states (`[s.66]`, `[s.12(1)]`), and must refuse
+when the Act doesn't cover the question. The eval measures each part of that separately:
+
+| Metric | Question it answers |
+|---|---|
+| **Retrieval recall** | Did the search find the section that contains the answer? |
+| **Citation recall** | Did the answer cite that section? |
+| **Citation precision** | Were the cited sections actually the relevant ones? |
+| **Invalid citations** | Did it cite a section it was never shown? (a made-up source) |
+| **Required facts** | Does the answer contain the key fact (e.g. "90 days")? |
+| **Correct refusals** | For questions the Act doesn't cover, did it decline instead of guessing? |
+| **False refusals** | Did it decline questions the Act *does* answer? |
+
+## Results
+
+29 questions (23 answerable from the Act, 6 that are not), written from the downloaded text.
+Every required fact was checked to appear in its gold section.
+
+| Model | Where it ran | Pass rate | Citation recall | Citation precision | Invalid citations | Correct refusals | False refusals |
+|---|---|---|---|---|---|---|---|
+| `gpt-oss-120b` | Groq | **90%** (26/29) | 87% | 85% | 0 | 6/6 | 3 |
+| `gpt-oss-20b` | Groq | **90%** (26/29) | 87% | 85% | 0 | 6/6 | 3 |
+| `qwen3.8-27b` | Groq | **90%** (26/29) | 87% | 85% | 0 | 6/6 | 2 |
+| `llama3.2` (3B) | Local, Ollama | 79% (23/29) | 74% | 72% | **1** | 6/6 | 0 |
+| `mock` (quotes top search result) | Offline | 21% (6/29) | 52% | 52% | 0 | 2/6 | 1 |
+
+Retrieval recall is 87% for every model (same search), which caps the pass rate at 26/29 (90%).
+The three stronger models all reached that ceiling.
+
+### Findings
+
+- **Retrieval is the bottleneck, not the model.** BM25 keyword search misses the right section
+  for 3 of 23 answerable questions ("inspect" doesn't match "inspecting"; a question about the
+  deposit *limit* in s.19B is crowded out by s.12, which mentions deposits more often). Simple
+  stemming made recall *worse* (19/23), so it was not kept. Better retrieval (embeddings or
+  hybrid search) is the clear next step.
+- **What a model does when retrieval fails is the real test.** On those 3 questions, gpt-oss and
+  Qwen replied that the provided sections don't cover it, which is correct behaviour. llama3.2
+  answered the deposit question from memory and attached a citation to s.12, which doesn't say
+  that. A citation that looks right but doesn't support the claim is the failure this eval
+  exists to catch.
+- **Small models misread tables.** llama3.2 gave the tenant's notice period (112 days) when asked
+  for the landlord's, read the wrong row of the notice table, and cited "s.2", a section it was
+  never shown.
+- **All four models refused all 6 out-of-scope questions** (pets, HAP, average rents, etc.).
+  Keyword scores can't make that call ("minimum bedroom size" scores higher than several real
+  questions), so refusing has to come from the model reading the sources.
+
+### Bugs found in the eval itself
+
+1. **Citation format too strict.** `[TABLE 1, s.66(1)]` and "under section 19B(1)(a)" are real
+   citations but didn't match `[s.66]`. Now accepted, with format compliance reported separately
+   ("Format OK"): gpt-oss-20b used the requested format in only 90% of answers.
+2. **Too lenient, the other way.** Counting every written-out "section N" also counted the Act's
+   own cross-references that models quote ("…referred to in section 3(4)…"), inventing 6 invalid
+   citations for the mock. Written-out references now only count when nothing is bracketed.
+3. **Typography and wording.** "7\u2011day" (non-breaking hyphen), "six months" and answers that
+   explain deposit return without the word "promptly" were failing correct answers.
+
+`scripts/rescore.py` re-scores saved answers with the current metrics, so these fixes didn't
+require re-running the models. Before the fixes, gpt-oss-20b scored 72%; after, 90%.
+
+## How it works
+
+```
+question ─▶ BM25 search over 388 chunks of the Act ─▶ top 5 chunks, labelled [s.12(1)] etc.
+        ─▶ LLM answers using only those chunks, citing each rule, or replies [NO_ANSWER]
+        ─▶ eval: compare cited sections with the gold section(s) for that question
+```
+
+- **Corpus** (`scripts/fetch_rta.py`): downloads each section from the Law Reform Commission's
+  Revised Acts site and parses the page structure, dropping navigation, amendment markers
+  (`F40[ … ]`) and the amendment history. 214 sections in force; repealed ones are skipped.
+- **Chunking** (`rag/corpus.py`): splits sections at subsection boundaries, so every chunk
+  maps to a citable section.
+- **Retrieval** (`rag/retrieve.py`): BM25 written from scratch (no search library).
+- **Answering** (`rag/answer.py`): any [LiteLLM](https://docs.litellm.ai) model, plus an offline
+  `mock` baseline.
+- **Scoring** (`evals/metrics.py`): deterministic, no LLM judge needed.
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+python -m pytest tests -q                          # unit tests (use a tiny invented corpus)
+python scripts/run_evals.py --models mock          # offline baseline
+
+ollama pull llama3.2
+python scripts/run_evals.py --models ollama_chat/llama3.2
+python scripts/run_evals.py --models groq/openai/gpt-oss-20b --delay 3   # needs GROQ_API_KEY
+python scripts/rescore.py "results/*.json"         # re-score saved answers after a metric change
+```
+
+To refresh the Act from the source: `python scripts/fetch_rta.py`.
+
+## Layout
+
+```
+data/sections.jsonl   the Act, one section per line (see licence below)
+rag/                  chunking, BM25 retrieval, cited answer generation
+evals/                dataset.json (29 questions), metrics.py
+scripts/              fetch_rta.py, run_evals.py, rescore.py, compare_baseline.py
+tests/                unit tests on an invented 3-section corpus
+.github/workflows/    runs tests + eval on every pull request, fails on regression
+```
+
+## Legislation text, licence and disclaimer
+
+`data/sections.jsonl` contains text of the Residential Tenancies Act 2004 as revised by the
+Law Reform Commission (https://revisedacts.lawreform.ie), re-used under the Law Reform
+Commission's Open Data Licence, which incorporates the Creative Commons Attribution 4.0
+International licence.
+
+**This is not the official text of the Act.** It is an unofficial, machine-processed copy made
+for a software evaluation project and may contain errors introduced in processing. For the
+official text, see the Irish Statute Book (https://www.irishstatutebook.ie).
+
+Nothing in this project is legal advice. For help with a tenancy, contact the Residential
+Tenancies Board (https://www.rtb.ie) or Threshold (https://www.threshold.ie).
