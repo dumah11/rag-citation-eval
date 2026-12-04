@@ -98,11 +98,14 @@ def evaluate_case(case: dict, answer: str, retrieved_sections: list[str],
         retrieval_recall = len(gold & retrieved) / len(gold) if gold else 1.0
         cit_recall = len(gold & cited_set) / len(gold) if gold else 1.0
         cit_precision = len(gold & cited_set) / len(cited_set) if cited_set else 0.0
+        # Citation F1: one number that is only high when citations are both complete and correct
+        cit_f1 = (2 * cit_precision * cit_recall / (cit_precision + cit_recall)
+                  if cit_precision + cit_recall else 0.0)
         content = content_score(answer, case.get("must_include", []))
         passed = (error is None and not refused and not invalid and cit_recall > 0
                   and cit_precision >= 0.5 and content == 1.0)
     else:
-        retrieval_recall = cit_recall = cit_precision = None
+        retrieval_recall = cit_recall = cit_precision = cit_f1 = None
         content = None
         passed = error is None and refused and not cited_set
 
@@ -115,6 +118,7 @@ def evaluate_case(case: dict, answer: str, retrieved_sections: list[str],
         "retrieval_recall": retrieval_recall,
         "citation_recall": cit_recall,
         "citation_precision": cit_precision,
+        "citation_f1": cit_f1,
         "content_score": content,
         "passed": passed,
     }

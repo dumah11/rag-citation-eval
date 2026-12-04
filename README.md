@@ -12,6 +12,7 @@ when the Act doesn't cover the question. The eval measures each part of that sep
 | **Retrieval recall** | Did the search find the section that contains the answer? |
 | **Citation recall** | Did the answer cite that section? |
 | **Citation precision** | Were the cited sections actually the relevant ones? |
+| **Citation F1** | One score combining citation precision and recall |
 | **Invalid citations** | Did it cite a section it was never shown? (a made-up source) |
 | **Required facts** | Does the answer contain the key fact (e.g. "90 days")? |
 | **Correct refusals** | For questions the Act doesn't cover, did it decline instead of guessing? |
@@ -22,13 +23,13 @@ when the Act doesn't cover the question. The eval measures each part of that sep
 29 questions (23 answerable from the Act, 6 that are not), written from the downloaded text.
 Every required fact was checked to appear in its gold section.
 
-| Model | Where it ran | Pass rate | Citation recall | Citation precision | Invalid citations | Correct refusals | False refusals |
-|---|---|---|---|---|---|---|---|
-| `gpt-oss-120b` | Groq | **90%** (26/29) | 87% | 85% | 0 | 6/6 | 3 |
-| `gpt-oss-20b` | Groq | **90%** (26/29) | 87% | 85% | 0 | 6/6 | 3 |
-| `qwen3.8-27b` | Groq | **90%** (26/29) | 87% | 85% | 0 | 6/6 | 2 |
-| `llama3.2` (3B) | Local, Ollama | 79% (23/29) | 74% | 72% | **1** | 6/6 | 0 |
-| `mock` (quotes top search result) | Offline | 21% (6/29) | 52% | 52% | 0 | 2/6 | 1 |
+| Model | Where it ran | Pass rate | Citation recall | Citation precision | Citation F1 | Invalid citations | Correct refusals | False refusals |
+|---|---|---|---|---|---|---|---|---|
+| `gpt-oss-120b` | Groq | **90%** (26/29) | 87% | 85% | 86% | 0 | 6/6 | 3 |
+| `gpt-oss-20b` | Groq | **90%** (26/29) | 87% | 85% | 86% | 0 | 6/6 | 3 |
+| `qwen3.8-27b` | Groq | **90%** (26/29) | 87% | 85% | 86% | 0 | 6/6 | 2 |
+| `llama3.2` (3B) | Local, Ollama | 79% (23/29) | 74% | 72% | 72% | **1** | 6/6 | 0 |
+| `mock` (quotes top search result) | Offline | 21% (6/29) | 52% | 52% | 52% | 0 | 2/6 | 1 |
 
 Retrieval recall is 87% for every model (same search), which caps the pass rate at 26/29 (90%).
 The three stronger models all reached that ceiling.

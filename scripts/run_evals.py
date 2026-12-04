@@ -56,6 +56,7 @@ def summarize(model: str, rows: list[dict]) -> dict:
         "retrieval_recall": _mean(r["retrieval_recall"] for r in answerable),
         "citation_recall": _mean(r["citation_recall"] for r in answerable),
         "citation_precision": _mean(r["citation_precision"] for r in answerable),
+        "citation_f1": _mean(r.get("citation_f1") for r in answerable),
         "invalid_citations": sum(len(r["invalid_citations"]) for r in rows),
         "citation_format_ok": round(sum(r.get("format_ok", True) for r in rows) / len(rows), 4),
         "false_refusals": sum(r["refused"] for r in answerable),
@@ -93,13 +94,14 @@ def _pct(v):
 
 def markdown_table(results: list[dict]) -> str:
     lines = ["| Model | Pass rate | Retrieval recall | Citation recall | Citation precision | "
-             "Invalid citations | Format OK | False refusals | Correct refusals | Errors | Latency (s) |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
+             "Citation F1 | Invalid citations | Format OK | False refusals | Correct refusals | Errors | Latency (s) |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in results:
         s = r["summary"]
         lines.append(
             f"| `{s['model']}` | {_pct(s['pass_rate'])} | {_pct(s['retrieval_recall'])} | "
-            f"{_pct(s['citation_recall'])} | {_pct(s['citation_precision'])} | {s['invalid_citations']} | "
+            f"{_pct(s['citation_recall'])} | {_pct(s['citation_precision'])} | "
+            f"{_pct(s.get('citation_f1'))} | {s['invalid_citations']} | "
             f"{_pct(s.get('citation_format_ok'))} | "
             f"{s['false_refusals']} | {s['correct_refusals']}/{s['unanswerable']} | {s['errors']} | "
             f"{s['avg_latency_s']} |")

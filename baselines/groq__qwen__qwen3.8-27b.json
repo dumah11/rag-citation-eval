@@ -6,6 +6,7 @@
     "retrieval_recall": 0.8696,
     "citation_recall": 0.8696,
     "citation_precision": 0.8478,
+    "citation_f1": 0.8551,
     "invalid_citations": 0,
     "citation_format_ok": 1.0,
     "false_refusals": 2,
@@ -41,7 +42,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "landlord_notice_9_years",
@@ -69,7 +71,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "tenant_notice_3_years",
@@ -96,7 +99,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "tenant_notice_under_6_months",
@@ -124,7 +128,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "antisocial_notice",
@@ -152,7 +157,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "rent_arrears_before_termination",
@@ -180,7 +186,8 @@
       "citation_precision": 0.0,
       "content_score": 0.5,
       "passed": false,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 0.0
     },
     {
       "id": "tenant_leaves_landlord_danger",
@@ -208,7 +215,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "valid_notice_requirements",
@@ -235,7 +243,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "notice_copy_to_rtb",
@@ -263,7 +272,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "part4_after_6_months",
@@ -290,7 +300,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "landlord_selling",
@@ -318,7 +329,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "family_member_moving_in",
@@ -347,7 +359,8 @@
       "citation_precision": 0.5,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 0.6666666666666666
     },
     {
       "id": "max_deposit",
@@ -370,7 +383,8 @@
       "citation_precision": 0.0,
       "content_score": 0.0,
       "passed": false,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 0.0
     },
     {
       "id": "advance_rent_three_months",
@@ -397,7 +411,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "deposit_return",
@@ -423,7 +438,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "deposit_rent_owed",
@@ -451,7 +467,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "rent_increase_notice",
@@ -477,7 +494,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "structural_repairs",
@@ -504,7 +522,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "tenant_paid_for_repairs",
@@ -530,7 +549,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "landlord_insurance",
@@ -557,7 +577,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "landlord_inspection_access",
@@ -583,7 +604,8 @@
       "citation_precision": 0.0,
       "content_score": 0.0,
       "passed": false,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 0.0
     },
     {
       "id": "wear_and_tear",
@@ -611,7 +633,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "dispute_to_rtb",
@@ -638,7 +661,8 @@
       "citation_precision": 1.0,
       "content_score": 1.0,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": 1.0
     },
     {
       "id": "pets",
@@ -664,7 +688,8 @@
       "citation_precision": null,
       "content_score": null,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": null
     },
     {
       "id": "average_rent_galway",
@@ -688,7 +713,8 @@
       "citation_precision": null,
       "content_score": null,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": null
     },
     {
       "id": "hap_application",
@@ -713,7 +739,8 @@
       "citation_precision": null,
       "content_score": null,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": null
     },
     {
       "id": "bedroom_size",
@@ -738,7 +765,8 @@
       "citation_precision": null,
       "content_score": null,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": null
     },
     {
       "id": "discrimination",
@@ -763,7 +791,8 @@
       "citation_precision": null,
       "content_score": null,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": null
     },
     {
       "id": "off_topic_sport",
@@ -789,7 +818,8 @@
       "citation_precision": null,
       "content_score": null,
       "passed": true,
-      "format_ok": true
+      "format_ok": true,
+      "citation_f1": null
     }
   ]
 }

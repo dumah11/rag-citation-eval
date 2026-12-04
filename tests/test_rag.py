@@ -75,6 +75,13 @@ def test_correct_cited_answer_passes():
     assert r["passed"] and r["citation_precision"] == 1.0 and r["retrieval_recall"] == 1.0
 
 
+def test_citation_f1_balances_precision_and_recall():
+    case = {"answerable": True, "gold_sections": ["66", "67"], "must_include": []}
+    r = evaluate_case(case, "See [s.66] and [s.12].", ["66", "67", "12"])
+    assert r["citation_precision"] == 0.5 and r["citation_recall"] == 0.5 and r["citation_f1"] == 0.5
+    assert evaluate_case(case, "See [s.66] and [s.67].", ["66", "67"])["citation_f1"] == 1.0
+
+
 def test_hallucinated_citation_fails():
     # s.200 was never retrieved, so the model could not have read it
     r = evaluate_case(ANSWERABLE, "Notice is 90 days [s.66] [s.200].", ["66"])

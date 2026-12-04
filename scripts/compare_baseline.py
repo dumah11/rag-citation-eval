@@ -19,7 +19,7 @@ def compare(base: dict, new: dict) -> tuple[str, bool]:
                   or ns["invalid_citations"] > bs["invalid_citations"])
     lines = [f"## {'❌ RAG eval regression' if regression else '✅ No RAG eval regression'} — `{ns['model']}`",
              "", "| Metric | Baseline | This run |", "|---|---|---|"]
-    for key in ["pass_rate", "retrieval_recall", "citation_recall", "citation_precision",
+    for key in ["pass_rate", "retrieval_recall", "citation_recall", "citation_precision", "citation_f1",
                 "invalid_citations", "false_refusals", "correct_refusals"]:
         lines.append(f"| {key.replace('_', ' ')} | {bs.get(key)} | {ns.get(key)} |")
     if newly_failing:
