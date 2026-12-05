@@ -39,8 +39,8 @@ The three stronger models all reached that ceiling.
 - **Retrieval is the bottleneck, not the model.** BM25 keyword search misses the right section
   for 3 of 23 answerable questions ("inspect" doesn't match "inspecting"; a question about the
   deposit *limit* in s.19B is crowded out by s.12, which mentions deposits more often). Simple
-  stemming made recall *worse* (19/23), so it was not kept. Better retrieval (embeddings or
-  hybrid search) is the clear next step.
+  stemming made recall *worse* (19/23), so it was not kept. Hybrid search fixed part of this
+  (see below).
 - **What a model does when retrieval fails is the real test.** On those 3 questions, gpt-oss and
   Qwen replied that the provided sections don't cover it, which is correct behaviour. llama3.2
   answered the deposit question from memory and attached a citation to s.12, which doesn't say
@@ -109,6 +109,52 @@ Takeaway: none of the LLM judges was reliable enough on its own here. The determ
 by reading the Act, so the LLM judge is best
 used as a second signal, with its own agreement rate measured, not as the main pass/fail gate.
 
+## Retrieval upgrade: embeddings and hybrid search
+
+`rag/embed.py` adds two retrievers next to BM25:
+- **dense**: cosine similarity on embeddings from `nomic-embed-text`, run locally in Ollama
+  (with the model's `search_query:` / `search_document:` prefixes; chunk embeddings are cached);
+- **hybrid**: BM25 and dense results combined with Reciprocal Rank Fusion (score = Σ 1/(60+rank)),
+  which merges rankings without having to put BM25 scores and cosine similarities on one scale.
+
+Retrieval alone, on the 23 answerable questions (`scripts/retrieval_eval.py`, no LLM calls):
+
+| Retriever | Recall@3 | Recall@5 | Recall@10 | MRR@10 |
+|---|---|---|---|---|
+| BM25 | 87% | 87% | 91% | 0.71 |
+| Dense (embeddings) | 78% | 91% | 96% | 0.71 |
+| **Hybrid** | **91%** | **91%** | **100%** | **0.88** |
+
+- **Neither method wins alone; combining them does.** Embeddings found the deposit-limit
+  section (s.19B) that BM25 missed, but ranked worse at the top (78% Recall@3) and missed a
+  different s.19B question. Hybrid kept the strengths of both and put the right section first
+  far more often (MRR 0.71 → 0.88). With 10 chunks, every gold section is retrieved.
+- **It fixed the worst failure in the original results.** With BM25, llama3.2 answered the
+  deposit question from memory and cited the wrong section. With hybrid retrieval, both
+  llama3.2 and gpt-oss-20b answered it correctly and cited s.19B(1)(b).
+
+End to end (k=5):
+
+| Model | Retrieval | Pass rate | Retrieval recall | Citation F1 | Correct refusals |
+|---|---|---|---|---|---|
+| `gpt-oss-20b` | BM25 | 90% | 87% | 86% | 6/6 |
+| `gpt-oss-20b` | Hybrid | 90% | 91% | 84% | 6/6 |
+| `llama3.2` | BM25 | 79% | 87% | 72% | 6/6 |
+| `llama3.2` | Hybrid | 72% | 91% | 74% | 5/6 |
+
+- **Better retrieval did not raise the pass rate.** gpt-oss-20b gained the deposit question but
+  returned an empty answer on another (a model-side failure, not retrieval). llama3.2 gained the
+  deposit question but lost three unrelated ones: a reply that was only a citation tag, an
+  answer without the citation format, and an out-of-scope question it now answered instead of
+  refusing, because the semantically similar chunks looked relevant. Retrieval recall is a
+  necessary condition, not the whole story, which is why the eval scores the answers too.
+
+```bash
+ollama pull nomic-embed-text
+python scripts/retrieval_eval.py --retrievers bm25 dense hybrid
+python scripts/run_evals.py --models ollama_chat/llama3.2 --retriever hybrid
+```
+
 ## How it works
 
 ```
@@ -122,7 +168,8 @@ question ─▶ BM25 search over 388 chunks of the Act ─▶ top 5 chunks, labe
   (`F40[ … ]`) and the amendment history. 214 sections in force; repealed ones are skipped.
 - **Chunking** (`rag/corpus.py`): splits sections at subsection boundaries, so every chunk
   maps to a citable section.
-- **Retrieval** (`rag/retrieve.py`): BM25 written from scratch (no search library).
+- **Retrieval** (`rag/retrieve.py`): BM25 written from scratch (no search library). Optional
+  dense and hybrid retrieval in `rag/embed.py` (`--retriever dense|hybrid`).
 - **Answering** (`rag/answer.py`): any [LiteLLM](https://docs.litellm.ai) model, plus an offline
   `mock` baseline.
 - **Scoring** (`evals/metrics.py`): deterministic, no LLM judge needed.

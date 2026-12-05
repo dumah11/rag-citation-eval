@@ -129,3 +129,33 @@ def test_regression_is_detected():
            "cases": [dict(c, passed=False) for c in good["cases"]]}
     report, regression = compare(good, bad)
     assert regression and "Newly failing" in report
+
+
+# ------------------------------------------------------------ dense / hybrid retrieval
+def _fake_embed(texts, model, batch=32):
+    """Deterministic stand-in for an embedding model: counts of a few concept words,
+    with "inspecting"/"inspect" and "deposit"/"security" mapped to the same concept."""
+    concepts = [("inspect",), ("deposit", "security"), ("notice", "termination"), ("rent", "arrears")]
+    return [[float(sum(t.lower().count(w) for w in group)) + 0.01 for group in concepts] for t in texts]
+
+
+def test_hybrid_finds_what_keywords_miss(monkeypatch, tmp_path):
+    import rag.embed as E
+    from rag.corpus import Chunk
+    monkeypatch.setattr(E, "embed", _fake_embed)
+    monkeypatch.setattr(E, "CACHE_DIR", tmp_path)
+    chunks = [Chunk("16", "16(1)", "Obligations of tenants", "allow the landlord access for inspecting the dwelling"),
+              Chunk("12", "12(1)", "Obligations of landlords", "return any security promptly"),
+              Chunk("62", "62(1)", "Notice of termination", "notice of termination shall be in writing")]
+    q = "Can they come to inspect my home?"
+    assert E.BM25(chunks).search(q, k=1) == []  # "inspect" never matches "inspecting"
+    assert E.DenseIndex(chunks, "fake").search(q, k=1)[0][0].section == "16"
+    assert E.HybridIndex(chunks, "fake").search(q, k=1)[0][0].section == "16"
+    assert list(tmp_path.glob("*.json"))  # embeddings were cached
+
+
+def test_unknown_retriever_is_rejected():
+    import pytest
+    from rag.embed import build_index
+    with pytest.raises(ValueError):
+        build_index("vector-magic", [])

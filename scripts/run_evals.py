@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 from evals.metrics import evaluate_case  # noqa: E402
 from rag.answer import answer  # noqa: E402
 from rag.corpus import DEFAULT_CORPUS, load_chunks  # noqa: E402
+from rag.embed import DEFAULT_EMBED_MODEL, build_index  # noqa: E402
 from rag.retrieve import BM25  # noqa: E402
 
 
@@ -116,18 +117,28 @@ def main() -> None:
     p.add_argument("--k", type=int, default=5, help="number of chunks retrieved per question")
     p.add_argument("--out", default=str(ROOT / "results"))
     p.add_argument("--delay", type=float, default=0.0, help="seconds between questions")
+    p.add_argument("--retriever", default="bm25", choices=["bm25", "dense", "hybrid"])
+    p.add_argument("--embed-model", default=DEFAULT_EMBED_MODEL,
+                   help="LiteLLM embedding model for dense/hybrid retrieval")
     args = p.parse_args()
 
     cases = json.loads(Path(args.dataset).read_text(encoding="utf-8"))
-    index = BM25(load_chunks(Path(args.corpus)))
+    index = build_index(args.retriever, load_chunks(Path(args.corpus)), args.embed_model)
+    suffix = "" if args.retriever == "bm25" else f"__{args.retriever}"  # bm25 keeps original names
+    if args.k != 5:
+        suffix += f"_k{args.k}"
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
     results = []
     for model in args.models:
-        print(f"Running {len(cases)} questions on {model}...", file=sys.stderr)
+        print(f"Running {len(cases)} questions on {model} ({args.retriever} retrieval)...", file=sys.stderr)
         r = run_model(model, cases, index, args.k, args.delay)
-        (out / f"{safe_name(model)}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False),
+        if args.retriever != "bm25":
+            r["summary"]["model"] += f" + {args.retriever}"
+        if args.k != 5:
+            r["summary"]["model"] += f" (k={args.k})"
+        (out / f"{safe_name(model)}{suffix}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False),
                                                       encoding="utf-8")
         results.append(r)
     table = markdown_table(results)
