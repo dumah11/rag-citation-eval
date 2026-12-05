@@ -67,6 +67,48 @@ The three stronger models all reached that ceiling.
 `scripts/rescore.py` re-scores saved answers with the current metrics, so these fixes didn't
 require re-running the models. Before the fixes, gpt-oss-20b scored 72%; after, 90%.
 
+## Judge comparison: DeepEval vs RAGAS vs the citation check
+
+LLM-as-judge faithfulness metrics are the usual way to grade RAG answers. I checked them against
+the deterministic citation eval above, using `scripts/judge_compare.py` on llama3.2's answers:
+all 6 failures plus 6 passes, with Gemini 3.5 Flash Lite as the judge model.
+
+| Question | Citation eval | DeepEval (default) | DeepEval (strict) | RAGAS |
+|---|---|---|---|---|
+| landlord notice, 9 years (gave tenant's 112 days) | FAIL | 1.00 | 0.00 | 0.00 |
+| tenant notice, 3 years (cited "s.2", never shown) | FAIL | 1.00 | – | 0.33 |
+| tenant notice, under 6 months (said 35 days) | FAIL | 1.00 | 0.00 | 0.00 |
+| rent arrears (invented a "must have vacated" condition) | FAIL | 1.00 | 1.00 | 0.50 |
+| max deposit (answered from memory, cited s.12) | FAIL | 1.00 | 0.00 | 0.00 |
+| inspection access (quoted an unrelated offence clause) | FAIL | 1.00 | 0.00 | 0.67 |
+| landlord notice, under 6 months | pass | 1.00 | 0.00 | 0.50 |
+| anti-social behaviour notice | pass | 1.00 | 1.00 | 0.50 |
+| tenant leaves, landlord danger | pass | 1.00 | 1.00 | 0.67 |
+| valid notice requirements | pass | 1.00 | 0.00 | 1.00 |
+| copy of notice to the RTB | pass | 1.00 | 1.00 | 1.00 |
+| Part 4 after 6 months | pass | 1.00 | 0.00 | 1.00 |
+| **Agreement with citation eval** (score ≥ 0.7 = pass) | | **50%** | **64%** | **75%** |
+
+"Strict" is DeepEval's `FaithfulnessMetric` with `penalize_ambiguous_claims=True`; "–" is a
+score lost to provider errors.
+
+- **DeepEval's default faithfulness passed every answer, including all 6 wrong ones.** By default
+  it only penalises claims that *contradict* the context, and a wrong answer from memory usually
+  doesn't contradict anything; it's just unsupported. Its reason for the made-up deposit answer:
+  "completely faithful ... no contradictions detected".
+- **Strict mode overcorrects.** It caught 4 of the 5 failures it scored, but also failed 3 of 6
+  correct answers, e.g. "Part 4 after 6 months" because the citation tag `[s.28(1)]` isn't
+  word-for-word in the context. It still passed the invented rent-arrears condition.
+- **RAGAS agreed best (75%)** but scored correct, cited answers 0.5–0.67, so a single threshold
+  doesn't separate good from bad cleanly.
+- **The judge model matters as much as the framework.** In an earlier run with Groq judges,
+  DeepEval gave the wrong "112 days" answer 0.0 with gpt-oss-120b and 1.0 with gpt-oss-20b.
+
+Takeaway: none of the LLM judges was reliable enough on its own here. The deterministic checks
+(required facts + citations to the gold section) flagged all 6 bad answers, each confirmed wrong
+by reading the Act, so the LLM judge is best
+used as a second signal, with its own agreement rate measured, not as the main pass/fail gate.
+
 ## How it works
 
 ```
@@ -98,6 +140,14 @@ python scripts/run_evals.py --models groq/openai/gpt-oss-20b --delay 3   # needs
 python scripts/rescore.py "results/*.json"         # re-score saved answers after a metric change
 ```
 
+LLM-judge comparison (optional, needs `GEMINI_API_KEY` or `GROQ_API_KEY`):
+
+```bash
+pip install -r requirements-judge.txt
+python scripts/judge_compare.py results/ollama_chat__llama3.2.json --sample 6 --delay 10 \
+    --judge gemini/gemini-3.5-flash-lite --frameworks deepeval deepeval_strict ragas
+```
+
 To refresh the Act from the source: `python scripts/fetch_rta.py`.
 
 ## Layout
@@ -106,7 +156,8 @@ To refresh the Act from the source: `python scripts/fetch_rta.py`.
 data/sections.jsonl   the Act, one section per line (see licence below)
 rag/                  chunking, BM25 retrieval, cited answer generation
 evals/                dataset.json (29 questions), metrics.py
-scripts/              fetch_rta.py, run_evals.py, rescore.py, compare_baseline.py
+scripts/              fetch_rta.py, run_evals.py, rescore.py, compare_baseline.py,
+                      judge_compare.py (DeepEval / RAGAS faithfulness vs the citation eval)
 tests/                unit tests on an invented 3-section corpus
 .github/workflows/    runs tests + eval on every pull request, fails on regression
 ```
