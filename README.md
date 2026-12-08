@@ -161,6 +161,8 @@ python scripts/run_evals.py --models ollama_chat/llama3.2 --retriever hybrid
 There are no gold answers in production, so each answer is checked with the parts of the eval
 that don't need them.
 
+![Live monitoring dashboard: 29 requests, 0 errors, p50 1.0 s, 14% flagged](docs/dashboard.png)
+
 | Endpoint | What it does |
 |---|---|
 | `POST /ask` | Answers a question; returns the answer, cited sections, flags and a `trace_id` |

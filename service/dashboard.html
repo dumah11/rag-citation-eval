@@ -45,7 +45,7 @@ async function refresh() {
       <td class="q">${esc(r.question)}</td><td class="a">${esc((r.answer || r.error || "").slice(0, 220))}</td>
       <td>${esc(r.cited.join(", "))}</td>
       <td>${r.flags.length ? r.flags.map(f => `<span class="flag">${esc(f)}</span>`).join("") : '<span class="ok">ok</span>'}</td>
-      <td>${Math.round(r.total_ms)} ms</td></tr>`).join("");
+      <td>${Math.round(r.total_ms - (r.rate_limit_wait_ms || 0))} ms${r.rate_limit_wait_ms ? ` <span title="waiting out rate limits">(+${(r.rate_limit_wait_ms / 1000).toFixed(0)} s wait)</span>` : ""}</td></tr>`).join("");
   } catch (e) { document.getElementById("cfg").textContent = "service unreachable: " + e; }
 }
 refresh(); setInterval(refresh, 5000);
