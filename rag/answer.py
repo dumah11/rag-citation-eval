@@ -7,6 +7,7 @@ refuses when retrieval finds nothing relevant.
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass, field
 
 from .corpus import Chunk
@@ -32,6 +33,11 @@ class RagResult:
     answer: str
     retrieved: list[tuple[Chunk, float]] = field(default_factory=list)
     cost_usd: float = 0.0
+    # timing and token usage, used by the monitoring service (service/)
+    retrieval_ms: float = 0.0
+    llm_ms: float = 0.0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
 
     @property
     def retrieved_sections(self) -> list[str]:
@@ -49,13 +55,17 @@ def build_user_prompt(question: str, retrieved: list[tuple[Chunk, float]]) -> st
 
 def answer(question: str, index: BM25, model: str, k: int = 5,
            mock_min_score: float | None = None) -> RagResult:
+    t0 = time.perf_counter()
     retrieved = index.search(question, k=k)
+    retrieval_ms = (time.perf_counter() - t0) * 1000
     if model == "mock":
-        return RagResult(_mock_answer(retrieved, mock_min_score or MOCK_MIN_SCORE), retrieved)
+        return RagResult(_mock_answer(retrieved, mock_min_score or MOCK_MIN_SCORE), retrieved,
+                         retrieval_ms=retrieval_ms)
 
     import litellm  # imported lazily so the offline mock needs no extra setup
     litellm.suppress_debug_info = True
 
+    t1 = time.perf_counter()
     resp = litellm.completion(
         model=model, temperature=0, num_retries=3,
         messages=[{"role": "system", "content": SYSTEM_PROMPT},
@@ -65,7 +75,12 @@ def answer(question: str, index: BM25, model: str, k: int = 5,
         cost = litellm.completion_cost(completion_response=resp) or 0.0
     except Exception:  # no published price for this model
         cost = 0.0
-    return RagResult(resp.choices[0].message.content or "", retrieved, cost)
+    llm_ms = (time.perf_counter() - t1) * 1000
+    usage = getattr(resp, "usage", None)
+    return RagResult(resp.choices[0].message.content or "", retrieved, cost,
+                     retrieval_ms=retrieval_ms, llm_ms=llm_ms,
+                     prompt_tokens=getattr(usage, "prompt_tokens", 0) or 0,
+                     completion_tokens=getattr(usage, "completion_tokens", 0) or 0)
 
 
 MOCK_MIN_SCORE = 7.0  # below this BM25 score the mock treats the question as not covered

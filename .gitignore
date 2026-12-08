@@ -5,3 +5,4 @@ eval_report.md
 data/raw/
 .env
 data/embeddings/
+data/*.db

@@ -155,6 +155,64 @@ python scripts/retrieval_eval.py --retrievers bm25 dense hybrid
 python scripts/run_evals.py --models ollama_chat/llama3.2 --retriever hybrid
 ```
 
+## Serving and monitoring
+
+`service/` runs the bot as a FastAPI service and applies the offline eval's ideas to live traffic.
+There are no gold answers in production, so each answer is checked with the parts of the eval
+that don't need them.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /ask` | Answers a question; returns the answer, cited sections, flags and a `trace_id` |
+| `POST /feedback` | Thumbs up/down for a `trace_id` |
+| `GET /traces` | Recent requests (`?flagged=true` for problems only) |
+| `GET /stats` | p50/p95 latency, refusal rate, flagged rate, tokens, cost, feedback (`?model=`) |
+| `GET /metrics` | The same in Prometheus text format, for Prometheus/Grafana |
+| `GET /dashboard` | Live page that refreshes every 5 s |
+
+Every request is stored as a trace in SQLite: retrieval time, LLM time, tokens, cost, sections
+retrieved and cited, rate-limit waits, and these live checks:
+
+| Flag | Meaning |
+|---|---|
+| `invalid_citation` | cites a section that was not among the retrieved sources |
+| `uncited_answer` | answers (doesn't refuse) but cites nothing, including blank replies |
+| `bad_format` | cites in plain text ("section 12(1)") instead of `[s.12(1)]` |
+| `low_retrieval` | the best BM25 match is weak, so the answer may be unsupported |
+| `error` | the model call failed (rate limits are retried first, then returned as 429) |
+
+If `LANGFUSE_PUBLIC_KEY`/`LANGFUSE_SECRET_KEY` are set, every LLM call is also sent to Langfuse
+through LiteLLM's callback.
+
+**Results from replaying the 29 eval questions** (`scripts/load_test.py`):
+
+| Model | Requests | Errors | p50 / p95 latency | Flagged | Tokens | Rate-limit waits |
+|---|---|---|---|---|---|---|
+| `gpt-oss-20b` (Groq), first run, no retry | 29 | **12** | – | 15 (12 errors) | – | – |
+| `gpt-oss-20b` (Groq), with retry | 29 | **0** | 1.0 s / 2.7 s | 4 (14%) | 55,768 | 204 s total |
+| `llama3.2` (local CPU), first 4 questions | 4 | 0 | 94–231 s | 2 of 4 | – | – |
+
+- **Monitoring found a bug the offline eval couldn't.** The first live run failed 12 of 29
+  requests: Groq's free tier allows 8,000 tokens a minute and each question uses ~3,500.
+  The eval runner already waited out rate limits; the service didn't. It now retries with the
+  wait the provider asks for (capped at 30 s), returns 429 rather than 502 when it gives up,
+  and reports model latency without the waiting time.
+- **The live checks caught the same failures the offline eval did,** without gold answers:
+  llama3.2's citation of s.2 (a section it was never shown) was flagged `invalid_citation`, and
+  its uncited wrong "35 days" was flagged `uncited_answer`. gpt-oss-20b's blank reply to the
+  3-year notice question, which the offline eval also hit, was flagged `uncited_answer`.
+- **Not every flag is a wrong answer.** gpt-oss-20b's 3 `bad_format` flags were correct answers
+  citing "section 19B(1)(a)" in plain text, and the `low_retrieval` flag was on a correct answer
+  about selling the property. Flags are a cheap first filter that a person or an LLM judge
+  reviews next, the same role the judge comparison above suggests for LLM judges.
+
+```bash
+pip install -r requirements-service.txt
+set RAG_MODEL=groq/openai/gpt-oss-20b        # or ollama_chat/llama3.2, default mock
+python -m uvicorn service.app:create_app --factory --port 8000
+python scripts/load_test.py --feedback       # in a second terminal
+```
+
 ## How it works
 
 ```
@@ -203,7 +261,8 @@ To refresh the Act from the source: `python scripts/fetch_rta.py`.
 data/sections.jsonl   the Act, one section per line (see licence below)
 rag/                  chunking, BM25 retrieval, cited answer generation
 evals/                dataset.json (29 questions), metrics.py
-scripts/              fetch_rta.py, run_evals.py, rescore.py, compare_baseline.py,
+service/              FastAPI app, request tracing, live checks, dashboard
+scripts/              fetch_rta.py, run_evals.py, rescore.py, compare_baseline.py, load_test.py,
                       judge_compare.py (DeepEval / RAGAS faithfulness vs the citation eval)
 tests/                unit tests on an invented 3-section corpus
 .github/workflows/    runs tests + eval on every pull request, fails on regression

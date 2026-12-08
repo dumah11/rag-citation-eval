@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RAG monitor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 24px; color: #1d2433; background: #f7f8fa; }
+  h1 { font-size: 20px; margin: 0 0 4px; } .sub { color: #667085; margin-bottom: 18px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .tile { background: #fff; border: 1px solid #e4e7ec; border-radius: 8px; padding: 12px; }
+  .tile .v { font-size: 22px; font-weight: 600; } .tile .l { color: #667085; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; background: #fff; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #eef0f3; vertical-align: top; }
+  th { font-size: 12px; color: #667085; font-weight: 600; }
+  .flag { display: inline-block; background: #fee4e2; color: #b42318; border-radius: 4px;
+          padding: 1px 6px; margin: 1px; font-size: 12px; }
+  .ok { color: #067647; } .q { max-width: 360px; } .a { max-width: 420px; color: #475467; }
+</style></head>
+<body>
+<h1>Tenancy-law RAG: live monitor</h1>
+<div class="sub" id="cfg">loading…</div>
+<div class="tiles" id="tiles"></div>
+<table><thead><tr><th>Time</th><th>Question</th><th>Answer</th><th>Cited</th><th>Flags</th>
+<th>Latency</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = v => v == null ? "–" : (v * 100).toFixed(0) + "%";
+async function refresh() {
+  try {
+    const h0 = await fetch("/health").then(r => r.json());
+    const [h, s, t] = await Promise.all(["/health", "/stats?model=" + encodeURIComponent(h0.model), "/traces?limit=30"]
+      .map(u => fetch(u).then(r => r.json())));
+    document.getElementById("cfg").textContent =
+      `model ${h.model} · retriever ${h.retriever} · k=${h.k} · refreshes every 5 s`;
+    const tiles = [
+      ["Requests", s.requests ?? 0], ["Errors", s.errors ?? 0],
+      ["p50 latency", (s.latency_ms_p50 ?? 0) + " ms"], ["p95 latency", (s.latency_ms_p95 ?? 0) + " ms"],
+      ["Refusal rate", pct(s.refusal_rate)], ["Flagged answers", pct(s.flagged_rate)],
+      ["Invalid citations", (s.flags || {}).invalid_citation ?? 0],
+      ["Tokens", s.tokens ?? 0], ["Cost", "$" + (s.cost_usd ?? 0).toFixed(4)],
+      ["Helpful (feedback)", pct(s.feedback_helpful_rate)],
+    ];
+    document.getElementById("tiles").innerHTML = tiles.map(([l, v]) =>
+      `<div class="tile"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+    document.getElementById("rows").innerHTML = t.map(r => `<tr>
+      <td>${new Date(r.ts * 1000).toLocaleTimeString()}</td>
+      <td class="q">${esc(r.question)}</td><td class="a">${esc((r.answer || r.error || "").slice(0, 220))}</td>
+      <td>${esc(r.cited.join(", "))}</td>
+      <td>${r.flags.length ? r.flags.map(f => `<span class="flag">${esc(f)}</span>`).join("") : '<span class="ok">ok</span>'}</td>
+      <td>${Math.round(r.total_ms)} ms</td></tr>`).join("");
+  } catch (e) { document.getElementById("cfg").textContent = "service unreachable: " + e; }
+}
+refresh(); setInterval(refresh, 5000);
+</script></body></html>
