@@ -95,3 +95,10 @@ def test_stats_can_be_filtered_by_model(tmp_path):
     c.post("/ask", json={"question": "What's the most a landlord can ask for as a deposit?"})
     assert c.get("/stats?model=mock").json()["requests"] == 1
     assert c.get("/stats?model=other").json()["requests"] == 0
+
+
+def test_section_text_endpoint(tmp_path):
+    c = _client(tmp_path)
+    r = c.get("/sections/19b")
+    assert r.status_code == 200 and r.json()["id"] == "19B" and r.json()["text"]
+    assert c.get("/sections/9999").status_code == 404

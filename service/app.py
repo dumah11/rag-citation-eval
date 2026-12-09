@@ -24,6 +24,7 @@ import time
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
@@ -31,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from rag.answer import MOCK_MIN_SCORE, answer  # noqa: E402
-from rag.corpus import load_chunks  # noqa: E402
+from rag.corpus import load_chunks, load_sections  # noqa: E402
 from rag.embed import build_index  # noqa: E402
 from service.monitor import TraceStore, live_checks  # noqa: E402
 
@@ -70,6 +71,10 @@ def create_app(model: str | None = None, retriever: str | None = None, k: int | 
     index = build_index(retriever, load_chunks())
     store = TraceStore(db_path)
     app = FastAPI(title="Irish Tenancy Law RAG", description=DISCLAIMER)
+    # The mobile app (mobile/) calls this API; browsers (Expo web preview) need CORS.
+    app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"],
+                       allow_headers=["*"])
+    sections = {s["id"].upper(): s for s in load_sections()}
 
     @app.get("/health")
     def health():
@@ -116,6 +121,14 @@ def create_app(model: str | None = None, retriever: str | None = None, k: int | 
         return {"trace_id": trace_id, "answer": text, "cited_sections": cited, "refused": refused,
                 "flags": flags, "retrieved_sections": retrieved,
                 "latency_ms": round(total_ms, 1), "disclaimer": DISCLAIMER}
+
+    @app.get("/sections/{section_id}")
+    def section(section_id: str):
+        """Full text of one section of the Act, so a client can show what a citation points to."""
+        sec = sections.get(section_id.upper().removeprefix("S."))
+        if not sec:
+            raise HTTPException(status_code=404, detail=f"No section {section_id}")
+        return {"id": sec["id"], "title": sec.get("title", ""), "text": sec["text"]}
 
     @app.post("/feedback")
     def feedback(fb: Feedback):

@@ -208,6 +208,19 @@ through LiteLLM's callback.
   about selling the property. Flags are a cheap first filter that a person or an LLM judge
   reviews next, the same role the judge comparison above suggests for LLM judges.
 
+**Mobile app.** `mobile/` is a React Native (Expo, TypeScript) client for the service: chat-style
+questions, tappable citations that open the cited section's text, warnings for flagged answers,
+and 👍/👎 feedback that feeds the dashboard. See [mobile/README.md](mobile/README.md).
+
+<p>
+  <img src="docs/app_answer.jpg" width="320" alt="App answering the deposit question with a tappable [s.19B(1)(b)] citation">
+  <img src="docs/app_refusal.jpg" width="320" alt="App labelling an out-of-scope question as not covered by the Act">
+</p>
+
+Running on a phone with hybrid retrieval: the deposit limit is answered from s.19B with a citation
+that opens the section's text. With BM25 retrieval the same question was refused, because s.19B
+wasn't retrieved (the retrieval gap measured above). Out-of-scope questions are labelled as such.
+
 ```bash
 pip install -r requirements-service.txt
 set RAG_MODEL=groq/openai/gpt-oss-20b        # or ollama_chat/llama3.2, default mock
@@ -264,6 +277,7 @@ data/sections.jsonl   the Act, one section per line (see licence below)
 rag/                  chunking, BM25 retrieval, cited answer generation
 evals/                dataset.json (29 questions), metrics.py
 service/              FastAPI app, request tracing, live checks, dashboard
+mobile/               React Native (Expo, TypeScript) app for the service
 scripts/              fetch_rta.py, run_evals.py, rescore.py, compare_baseline.py, load_test.py,
                       judge_compare.py (DeepEval / RAGAS faithfulness vs the citation eval)
 tests/                unit tests on an invented 3-section corpus
